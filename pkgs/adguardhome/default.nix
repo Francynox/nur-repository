@@ -7,11 +7,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "adguardhome";
-  version = "1.1.0-b.1";
+  version = "1.1.0-b.2";
 
   src = fetchurl {
     url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v${finalAttrs.version}/AdGuardHome_linux_amd64.tar.gz";
-    hash = "sha256-EZPUhrwnqY8R2CV9aQSzpL0fCc+pkWJ6oN5rxZaYe3M=";
+    hash = "sha256-F1viqiUWcsqk43foyvoGllyYBdlwx2DakhvFf2yRF74=";
   };
 
   nativeBuildInputs = [
