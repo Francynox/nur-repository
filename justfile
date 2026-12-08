@@ -41,5 +41,5 @@ build-matrix pkg:
 update pkg:
     #!/usr/bin/env bash
     set -euo pipefail
-    nix run nixpkgs#nix-update -- --flake -u "{{ pkg }}"
+    nix run .#nix-update -- --flake -u "{{ pkg }}"
     rm -f update-git-commits.txt

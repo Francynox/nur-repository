@@ -85,9 +85,17 @@
 
         legacyPackages = nur;
         packages = lib.filterAttrs (_: isSupported) nur;
-        apps.nix-update = {
-          type = "app";
-          program = lib.getExe pkgs.nix-update;
+        apps = {
+          nix-update = {
+            type = "app";
+            program = lib.getExe pkgs.nix-update;
+            meta.description = "Update NUR packages via nix-update";
+          };
+          nix-fast-build = {
+            type = "app";
+            program = lib.getExe pkgs.nix-fast-build;
+            meta.description = "Evaluate and build flake outputs in parallel";
+          };
         };
         checks = mkCi isSupported;
         ciJobs = mkCi isCacheable;
