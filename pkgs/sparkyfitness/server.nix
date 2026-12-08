@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = true;
   checkPhase = ''
     runHook preCheck
-    pnpm --filter sparkyfitnessserver run validate
+    NODE_OPTIONS="--max-old-space-size=4096" pnpm --filter sparkyfitnessserver run validate
     pnpm --filter sparkyfitnessserver test
     runHook postCheck
   '';

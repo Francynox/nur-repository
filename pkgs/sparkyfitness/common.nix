@@ -1,7 +1,7 @@
 {
   lib,
   fetchFromGitHub,
-  nodejs_24,
+  nodejs_26,
   pnpm_10,
   pnpm_10_latest ? pnpm_10,
   fetchPnpmDeps,
@@ -20,7 +20,7 @@ let
     hash = "sha256-VyJabD4X5wckLcbBpkSDURt6tgqRznEu3jAhOdNnUOg=";
   };
 
-  nodejs = nodejs_24;
+  nodejs = nodejs_26;
   # pnpm 10 required: upstream uses package.json 'pnpm' overrides ignored by pnpm 11.
   # Prefer pnpm_10_latest when available (nixos-26.05 keeps pnpm_10 at insecure 10.34.0).
   pnpm = pnpm_10_latest;
