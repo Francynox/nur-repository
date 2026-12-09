@@ -9,7 +9,7 @@ set shell := ["bash", "-c"]
 #-------------------------------------------------------------------------------
 
 # Build a package against a nixpkgs channel (default: flake pin).
-# E.g. `just build kea nixos-26.05` for the stable leg frablab consumes.
+# E.g. `just build kea nixos-26.11` for the stable leg frablab consumes.
 [no-exit-message]
 build pkg channel="":
     #!/usr/bin/env bash
