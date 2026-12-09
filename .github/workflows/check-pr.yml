@@ -10,12 +10,13 @@ permissions:
   contents: read
 jobs:
   check-packages:
-    uses: ./.github/workflows/_nix-build.yml # zizmor: ignore[self-repository]
+    uses: $/.github/workflows/_nix-build.yml
     with:
       flake-attr: checks
   check-pr-success:
     name: "Check PR Success"
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: [check-packages]
     if: always()
     steps:

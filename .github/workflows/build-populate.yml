@@ -13,9 +13,8 @@ permissions:
   contents: read
 jobs:
   build-and-populate:
-    uses: ./.github/workflows/_nix-build.yml # zizmor: ignore[self-repository]
+    uses: $/.github/workflows/_nix-build.yml
     with:
       flake-attr: ciJobs
-      push-cache: true
     secrets:
       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
