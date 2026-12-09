@@ -21,11 +21,20 @@ build pkg channel="":
             ".#packages.x86_64-linux.{{ pkg }}" --print-build-logs
     fi
 
-# Build a package against all CI channels (mirrors check-pr.yml matrix)
+# Build a package against all CI channels (reads matrix from _nix-build.yml)
+[no-exit-message]
 build-matrix pkg:
     #!/usr/bin/env bash
     set -euo pipefail
-    for channel in nixpkgs-unstable nixos-unstable nixos-26.05; do
+    mapfile -t channels < <(
+        sed -nE 's|^[[:space:]]*-[[:space:]]*github:NixOS/nixpkgs/([^[:space:]#]+).*|\1|p' \
+            "{{ justfile_directory() }}/.github/workflows/_nix-build.yml"
+    )
+    if [ "${#channels[@]}" -eq 0 ]; then
+        echo "No nixpkgs channels found in .github/workflows/_nix-build.yml" >&2
+        exit 1
+    fi
+    for channel in "${channels[@]}"; do
         echo "=== $channel ==="
         nix build --override-input nixpkgs "github:NixOS/nixpkgs/$channel" \
             ".#packages.x86_64-linux.{{ pkg }}" --print-build-logs

@@ -1,0 +1,50 @@
+name: "Nix build matrix"
+on:
+  workflow_call:
+    inputs:
+      flake-attr:
+        required: true
+        type: string
+      push-cache:
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      CACHIX_AUTH_TOKEN:
+        required: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        nixpkgs:
+          - github:NixOS/nixpkgs/nixpkgs-unstable
+          - github:NixOS/nixpkgs/nixos-unstable
+          - github:NixOS/nixpkgs/nixos-26.05
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+      - name: Setup cachix
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
+        with:
+          name: "francynox"
+          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
+      - name: Build nix packages
+        env:
+          FLAKE_ATTR: ${{ inputs.flake-attr }}
+          NIXPKGS_INPUT: ${{ matrix.nixpkgs }}
+        run: nix run .#nix-fast-build -- --skip-cached --no-nom --max-jobs 2 --retries 1 --flake ".#$FLAKE_ATTR" --override-input nixpkgs "$NIXPKGS_INPUT"
+      - name: Wait for cache upload
+        if: inputs.push-cache
+        run: sleep 10

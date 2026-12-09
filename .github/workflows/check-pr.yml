@@ -10,32 +10,9 @@ permissions:
   contents: read
 jobs:
   check-packages:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        nixpkgs:
-          - github:NixOS/nixpkgs/nixpkgs-unstable
-          - github:NixOS/nixpkgs/nixos-unstable
-          - github:NixOS/nixpkgs/nixos-26.05
-      fail-fast: false
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - name: Install nix
-        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
-        with:
-          extra_nix_config: |
-            experimental-features = nix-command flakes
-            access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
-      - name: Setup Cachix (Read-Only)
-        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
-        with:
-          name: francynox
-      - name: Build & Check all packages
-        run: |
-          nix run .#nix-fast-build -- --skip-cached --no-nom --max-jobs 2 --retries 1 --flake .#checks --override-input nixpkgs ${{ matrix.nixpkgs }}
+    uses: ./.github/workflows/_nix-build.yml # zizmor: ignore[self-repository]
+    with:
+      flake-attr: checks
   check-pr-success:
     name: "Check PR Success"
     runs-on: ubuntu-latest
