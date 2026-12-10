@@ -88,7 +88,15 @@
         apps = {
           nix-update = {
             type = "app";
-            program = lib.getExe pkgs.nix-update;
+            program = lib.getExe (
+              pkgs.writeShellApplication {
+                name = "nix-update";
+                text = ''
+                  export NIX_PATH="nixpkgs=${inputs.nixpkgs}''${NIX_PATH:+:$NIX_PATH}"
+                  exec "${lib.getExe pkgs.nix-update}" "$@"
+                '';
+              }
+            );
             meta.description = "Update NUR packages via nix-update";
           };
           nix-fast-build = {
