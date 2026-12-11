@@ -19,11 +19,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "unbound";
-  version = "1.26.2";
+  version = "1.26.3";
 
   src = fetchurl {
     url = "https://nlnetlabs.nl/downloads/unbound/unbound-${finalAttrs.version}.tar.gz";
-    hash = "sha256-2O56pruz/xvn2eV2N9DQ7C8YJzqO//Ggr+LGZYWLlvc=";
+    hash = "sha256-ml2SDZv7/aVhqeFPrShvPXaQbQN8WhUsdciVU52l3wQ=";
   };
 
   configureFlags = [
