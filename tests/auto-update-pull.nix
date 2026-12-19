@@ -6,10 +6,13 @@
 let
   testPkgs = pkgs.extend (
     final: _prev: {
-      nixos-rebuild = final.writeShellScriptBin "nixos-rebuild" ''
-        echo "MOCK rebuild: $@" >> /tmp/rebuild.log
-        exit 0
-      '';
+      nixos-rebuild = final.lib.makeOverridable (
+        _:
+        final.writeShellScriptBin "nixos-rebuild" ''
+          echo "MOCK rebuild: $@" >> /tmp/rebuild.log
+          exit 0
+        ''
+      ) { };
     }
   );
 in

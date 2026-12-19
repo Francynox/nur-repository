@@ -6,14 +6,17 @@
 let
   testPkgs = pkgs.extend (
     final: _prev: {
-      nixos-rebuild = final.writeShellScriptBin "nixos-rebuild" ''
-        echo "MOCK rebuild: $@" >> /var/log/deploy/deploy.log
-        if [ -f /tmp/mock-rebuild-fail ]; then
-          exit 1
-        fi
-        touch /tmp/rebuild-done
-        exit 0
-      '';
+      nixos-rebuild = final.lib.makeOverridable (
+        _:
+        final.writeShellScriptBin "nixos-rebuild" ''
+          echo "MOCK rebuild: $@" >> /var/log/deploy/deploy.log
+          if [ -f /tmp/mock-rebuild-fail ]; then
+            exit 1
+          fi
+          touch /tmp/rebuild-done
+          exit 0
+        ''
+      ) { };
       openssh = final.writeShellScriptBin "ssh" ''
         echo "MOCK ssh: $@" >> /var/log/deploy/deploy.log
         if [ -f /tmp/mock-ssh-broken ] && [ -f /tmp/rebuild-done ]; then
