@@ -28,11 +28,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "bind";
-  version = "9.21.28";
+  version = "9.21.29";
 
   src = fetchurl {
     url = "https://downloads.isc.org/isc/${finalAttrs.pname}9/${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
-    hash = "sha256-BqTS5Bzd0NrrEjCXlWu6MSkedaBdDkJJzdW8SVAi50o=";
+    hash = "sha256-uVJiuQQKOIyxUzhaCSPjFT3jWm9SERilBqIAWP3G4Uk=";
   };
 
   patches = [
