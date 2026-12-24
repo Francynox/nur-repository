@@ -16,12 +16,12 @@
 let
   proxmoxPatchSrc = fetchFromGitHub rec {
     pname = "pve-qemu-src";
-    version = "84b6faee16f89a62df3a5eca4b44b13651c4add2";
+    version = "ce51aa70259dea60c09681d490aadf4dd4829c15";
 
     owner = "proxmox";
     repo = "pve-qemu";
     rev = version;
-    hash = "sha256-ERYFv3Y9sZle0BNAZSMHoXIAw3lW6/sBHCQ2tjXyAXQ=";
+    hash = "sha256-zG7Z625BvH/6mzMRlIjNlEv18LOZ/fOsXhB2LUqUAIE=";
   };
 
   # Disable unneeded features to reduce build time
