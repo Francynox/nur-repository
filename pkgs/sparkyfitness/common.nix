@@ -10,13 +10,13 @@
   nix,
 }:
 let
-  version = "1.13.2";
+  version = "1.14.1";
 
   src = fetchFromGitHub {
     owner = "CodeWithCJ";
     repo = "SparkyFitness";
     rev = "v${version}";
-    hash = "sha256-VyJabD4X5wckLcbBpkSDURt6tgqRznEu3jAhOdNnUOg=";
+    hash = "sha256-lLdQofjC4amuFzrcY2fTFVlQMOqicpzeKZJ4BsgxZCo=";
   };
 
   nodejs = nodejs_26;
