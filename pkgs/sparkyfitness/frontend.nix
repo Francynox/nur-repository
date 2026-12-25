@@ -11,7 +11,7 @@ let
     "@workspace/shared"
   ];
 
-  pnpmHash = "sha256-lLzv5cuK+bbha4ECxfoD8ry728a55lyV0u4AjZJ9xU0=";
+  pnpmHash = "sha256-vfbKfelCq3cjtyLbqFAOeduDR8mCNVxX19X4rMIZwcM=";
 in
 stdenv.mkDerivation (finalAttrs: {
   inherit pname;
